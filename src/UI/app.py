@@ -78,18 +78,19 @@ if "history" not in st.session_state:
 
 
 # --------------------------------------------------
-# Coordinator Initialization
+# Application Initialization
 # --------------------------------------------------
 
 @st.cache_resource
-def load_coordinator():
+def load_application():
+    """
+    Initialize and cache the application composition root.
+    """
 
-    startup = (
+    return (
         ApplicationStartup()
         .initialize()
     )
-
-    return startup.coordinator
 
 # --------------------------------------------------
 # Response Renderer
@@ -286,8 +287,8 @@ def render_response(
                     customer["assessment"]
                 )
 
-
-coordinator = load_coordinator()
+startup = load_application()
+coordinator = startup.coordinator
 
 
 # --------------------------------------------------
