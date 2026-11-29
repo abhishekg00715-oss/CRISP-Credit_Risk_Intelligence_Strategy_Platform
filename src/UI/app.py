@@ -62,6 +62,11 @@ with st.sidebar:
 
     st.success("Customer Agent Ready")
 
+    if startup.portfolio_agent is not None:
+        st.success("Portfolio Agent Ready")
+    else:
+        st.warning("Portfolio Agent Not Initialized")
+
     st.success("Vector Database Connected")
 
     st.success("LLM Connected")
@@ -296,16 +301,18 @@ coordinator = startup.coordinator
 # --------------------------------------------------
 
 st.title(
-    "📊 Credit Risk Research Agent"
+    "📊 Credit Risk Intelligence & Strategy Platform"
 )
 
 st.markdown(
     """
-    Ask questions about:
-    • Credit policies
-    • Customer assessments
-    • Eligibility rules
-    • Credit risk
+    Use the platform to explore:
+
+    - Credit policies and eligibility rules
+    - Individual customer risk assessments
+    - Portfolio risk and exposure analysis
+    - Portfolio segmentation and trends
+    - Portfolio opportunities and insights
     """
 )
 
@@ -346,17 +353,17 @@ if st.button(
         ):
 
             try:
-                start = time.time()
+                start = time.perf_counter()
                 response = (
                     coordinator.process_query(
                         query
                     )
                 )
-
+                
                 st.success(
                     "Response Generated"
                 )
-                end = time.time()
+                elapsed = time.perf_counter() - start
                 st.markdown(
                     "### Answer"
                 )
@@ -366,7 +373,7 @@ if st.button(
                 )
                 
                 st.caption(
-                    f"Response generated in {end-start:.2f} seconds"
+                    f"Response generated in {elapsed-start:.2f} seconds"
                 )
 
                 st.session_state.history.append(
@@ -402,12 +409,14 @@ st.markdown(
     """
     - What is the minimum credit score required for a premium credit card?
 
-    - Can a customer with a credit score of 640 be approved?
+    - Assess customer CUST000001 and explain the key risk factors.
 
-    - What utilization ratio is considered low risk?
+    - What are the major credit risk concentrations in the portfolio?
 
-    - What annual income is required for self-employed applicants?
+    - Provide an overview of the current credit portfolio.
 
-    - What conditions result in automatic decline?
+    - Identify emerging trends and opportunities in the portfolio.
+
+    - Assess customer CUST000001 against relevant credit policy requirements.
     """
 )
