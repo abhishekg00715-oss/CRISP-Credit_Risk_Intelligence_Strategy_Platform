@@ -1,14 +1,20 @@
-from pathlib import Path
-
-content = r'''"""
+#!/usr/bin/env python3
+"""
 Unit tests for ResponseFormattingService.
-  
+
 Run from the project root:
-    pytest -q tests/unit/test_response_formatting_service.py
+    python tests/services/test_response_formatting_service.py
 
 These tests exercise the formatter only. They do not initialize the
 Coordinator, call specialist agents, or invoke external services.
 """
+
+import sys
+from pathlib import Path
+
+project_root = Path(__file__).resolve().parents[2]
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
 
 import pytest
 
@@ -229,9 +235,7 @@ def test_existing_formats_and_unknown_agent_fallback_are_preserved(
     ]
 
     assert unknown_result is unknown_response
-'''
 
-path = Path("/testing_outpout/data/test_response_formatting_service.py")
-path.write_text(content, encoding="utf-8")
-print(f"Created: {path}")
-print(f"Size: {path.stat().st_size} bytes")
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__]))
