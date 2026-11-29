@@ -150,6 +150,18 @@ def render_response(
 
             risk_summary = customer["risk_summary"]
 
+        # --------------------------------------------------
+        # Portfolio Intelligence Section
+        # --------------------------------------------------
+
+        elif section["type"] == "portfolio":
+
+            portfolio = section["content"]
+
+            st.markdown("### Portfolio Intelligence")
+
+            st.json(portfolio)
+
             # ----------------------------------------------
             # Overall Risk
             # ----------------------------------------------
