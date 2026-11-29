@@ -39,6 +39,23 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
+# Application Initialization
+# --------------------------------------------------
+
+@st.cache_resource
+def load_application():
+    """
+    Initialize and cache the application composition root.
+    """
+
+    return (
+        ApplicationStartup()
+        .initialize()
+    )
+startup = load_application()
+coordinator = startup.coordinator
+
+# --------------------------------------------------
 # Sidebar Configuration
 # --------------------------------------------------
 
@@ -82,49 +99,26 @@ if "history" not in st.session_state:
     st.session_state.history = []
 
 
-# --------------------------------------------------
-# Application Initialization
-# --------------------------------------------------
-
-@st.cache_resource
-def load_application():
-    """
-    Initialize and cache the application composition root.
-    """
-
-    return (
-        ApplicationStartup()
-        .initialize()
-    )
 
 # --------------------------------------------------
 # Response Renderer
 # --------------------------------------------------
 
-def render_response(
-    response
-):
+
+def render_response(response):
     """
-    Render formatted response.
+    Render formatted response from ResponseFormattingService.
     """
 
-    if not response["success"]:
-
-        st.error(
-            response["message"]
-        )
-
+    if not response.get("success", False):
+        st.error(response.get("message", "Unable to process request."))
         return
 
-    st.markdown(
-        f"## {response['title']}"
-    )
+    st.markdown(f"## {response.get('title', 'Credit Risk Intelligence')}")
 
-    for section in response["sections"]:
+    for section in response.get("sections", []):
 
-        st.subheader(
-            section["heading"]
-        )
+        st.subheader(section.get("heading", "Analysis"))
 
         # --------------------------------------------------
         # Policy / Text Sections
@@ -132,9 +126,7 @@ def render_response(
 
         if section["type"] == "text":
 
-            st.markdown(
-                section["content"]
-            )
+            st.markdown(section["content"])
 
         # --------------------------------------------------
         # Customer Assessment Section
@@ -144,11 +136,85 @@ def render_response(
 
             customer = section["content"]
 
-            st.success(
-                customer["message"]
-            )
+            st.success(customer.get("message", "Customer profile retrieved."))
 
-            risk_summary = customer["risk_summary"]
+            risk_summary = customer.get("risk_summary", {})
+
+            # Overall Risk
+            overall_risk = risk_summary.get("overall_risk")
+
+            if overall_risk:
+
+                st.markdown("### Overall Risk")
+
+                if overall_risk == "Low Risk":
+                    st.success(overall_risk)
+
+                elif overall_risk == "Moderate Risk":
+                    st.warning(overall_risk)
+
+                else:
+                    st.error(overall_risk)
+
+            # Executive Summary
+            executive_summary = risk_summary.get("executive_summary")
+
+            if executive_summary:
+
+                st.markdown("### Executive Summary")
+                st.write(executive_summary)
+
+            # Strengths
+            strengths = risk_summary.get("strengths", [])
+
+            if strengths:
+
+                st.markdown("### Strengths")
+
+                for item in strengths:
+                    st.markdown(f"✅ {item}")
+
+            # Risk Factors
+            risk_factors = risk_summary.get("risk_factors", [])
+
+            st.markdown("### Risk Factors")
+
+            if risk_factors:
+
+                for item in risk_factors:
+                    st.markdown(f"⚠️ {item}")
+
+            else:
+                st.info("No significant risk factors identified.")
+
+            # Key Observations
+            observations = risk_summary.get("key_observations", [])
+
+            if observations:
+
+                st.markdown("### Key Observations")
+
+                for item in observations:
+                    st.markdown(f"• {item}")
+
+            # Supporting Evidence
+            evidence = risk_summary.get("supporting_evidence", [])
+
+            if evidence:
+
+                st.markdown("### Supporting Evidence")
+
+                for item in evidence:
+                    st.markdown(f"- {item}")
+
+            # Expandable Details
+            with st.expander("Customer Profile"):
+
+                st.json(customer.get("customer_profile", {}))
+
+            with st.expander("Assessment Details"):
+
+                st.json(customer.get("assessment", {}))
 
         # --------------------------------------------------
         # Portfolio Intelligence Section
@@ -162,151 +228,15 @@ def render_response(
 
             st.json(portfolio)
 
-            # ----------------------------------------------
-            # Overall Risk
-            # ----------------------------------------------
+        # --------------------------------------------------
+        # Unknown Section Type
+        # --------------------------------------------------
 
-            st.markdown("### Overall Risk")
+        else:
 
-            overall_risk = risk_summary["overall_risk"]
-
-            if overall_risk == "Low Risk":
-
-                st.success(overall_risk)
-
-            elif overall_risk == "Moderate Risk":
-
-                st.warning(overall_risk)
-
-            else:
-
-                st.error(overall_risk)
-
-            # ----------------------------------------------
-            # Executive Summary
-            # ----------------------------------------------
-
-            st.markdown(
-                "### Executive Summary"
+            st.warning(
+                f"Unsupported response section: {section['type']}"
             )
-
-            st.write(
-                risk_summary["executive_summary"]
-            )
-
-            # ----------------------------------------------
-            # Strengths
-            # ----------------------------------------------
-
-            strengths = risk_summary.get(
-                "strengths",
-                []
-            )
-
-            if strengths:
-
-                st.markdown(
-                    "### Strengths"
-                )
-
-                for item in strengths:
-
-                    st.markdown(
-                        f"✅ {item}"
-                    )
-
-            # ----------------------------------------------
-            # Risk Factors
-            # ----------------------------------------------
-
-            risk_factors = risk_summary.get(
-                "risk_factors",
-                []
-            )
-
-            st.markdown(
-                "### Risk Factors"
-            )
-
-            if risk_factors:
-
-                for item in risk_factors:
-
-                    st.markdown(
-                        f"⚠️ {item}"
-                    )
-
-            else:
-
-                st.info(
-                    "No significant risk factors identified."
-                )
-
-            # ----------------------------------------------
-            # Key Observations
-            # ----------------------------------------------
-
-            observations = risk_summary.get(
-                "key_observations",
-                []
-            )
-
-            if observations:
-
-                st.markdown(
-                    "### Key Observations"
-                )
-
-                for item in observations:
-
-                    st.markdown(
-                        f"• {item}"
-                    )
-
-            # ----------------------------------------------
-            # Supporting Evidence
-            # ----------------------------------------------
-
-            evidence = risk_summary.get(
-                "supporting_evidence",
-                []
-            )
-
-            if evidence:
-
-                st.markdown(
-                    "### Supporting Evidence"
-                )
-
-                for item in evidence:
-
-                    st.markdown(
-                        f"- {item}"
-                    )
-
-            # ----------------------------------------------
-            # Expandable Details
-            # ----------------------------------------------
-
-            with st.expander(
-                "Customer Profile"
-            ):
-
-                st.json(
-                    customer["customer_profile"]
-                )
-
-            with st.expander(
-                "Assessment Details"
-            ):
-
-                st.json(
-                    customer["assessment"]
-                )
-
-startup = load_application()
-coordinator = startup.coordinator
-
 
 # --------------------------------------------------
 # Header

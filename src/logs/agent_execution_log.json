@@ -1140,5 +1140,100 @@
         "input": "What is the overall health of the portfolio and where are the major risk concentrations?",
         "response_summary": "PortfolioAgentResponse(success=True, query='What is the overall health of the portfolio and where are the major risk concentrations?', facts=[{'domain': 'summary', 'data': {'kpis': {'snapshot_date': '2026-08-04', 'active_customers': 100, 'total_portf",
         "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:08:03.937625",
+        "correlation_id": "ae66c5b3-af03-463b-b992-81ea80ee699e",
+        "agent": "customer",
+        "status": "SUCCESS",
+        "execution_time_ms": 0.02,
+        "input": "Provide an overview of the current credit portfolio.",
+        "response_summary": {
+            "success": false,
+            "message": "No valid customer ID was found."
+        },
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:08:08.903377",
+        "correlation_id": "ae66c5b3-af03-463b-b992-81ea80ee699e",
+        "agent": "policy",
+        "status": "SUCCESS",
+        "execution_time_ms": 4956.68,
+        "input": "Provide an overview of the current credit portfolio.",
+        "response_summary": "The current credit portfolio is governed by specific eligibility requirements and credit limit assignments as outlined in the Premium Credit Card Eligibility policy.\n\n1. **Eligibility Requirements**:\n   - Customers must hold existing banking relation",
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:08:14.187110",
+        "correlation_id": "ae66c5b3-af03-463b-b992-81ea80ee699e",
+        "agent": "portfolio",
+        "status": "SUCCESS",
+        "execution_time_ms": 5282.47,
+        "input": "Provide an overview of the current credit portfolio.",
+        "response_summary": "PortfolioAgentResponse(success=True, query='Provide an overview of the current credit portfolio.', facts=[{'domain': 'summary', 'data': {'kpis': {'snapshot_date': '2026-08-04', 'active_customers': 100, 'total_portfolio_value': 0.0, 'total_credit_expo",
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:09:53.853679",
+        "correlation_id": "af8110c2-8d83-47fb-9bd5-65c1c8693739",
+        "agent": "customer",
+        "status": "SUCCESS",
+        "execution_time_ms": 174.95,
+        "input": "CUST000001",
+        "response_summary": {
+            "success": true,
+            "message": "Customer profile retrieved successfully.",
+            "overall_risk": "Low Risk"
+        },
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:10:27.051613",
+        "correlation_id": "c22afd3e-cd3b-42e6-9980-34afb7df9959",
+        "agent": "policy",
+        "status": "SUCCESS",
+        "execution_time_ms": 2545.07,
+        "input": "What is the minimum credit score required for a premium credit card?",
+        "response_summary": "The minimum credit score required for a premium credit card is at least 750. \n\nAccording to the Premium Credit Card Eligibility Policy, applicants must also meet the following criteria:\n- Be between the ages of 25 and 65 years.\n- Have an annual incom",
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:10:49.951418",
+        "correlation_id": "549eabbc-abbf-4856-a0b8-ed657c4cd757",
+        "agent": "customer",
+        "status": "SUCCESS",
+        "execution_time_ms": 4.95,
+        "input": "CUST000001",
+        "response_summary": {
+            "success": true,
+            "message": "Customer profile retrieved successfully.",
+            "overall_risk": "Low Risk"
+        },
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:10:53.369530",
+        "correlation_id": "549eabbc-abbf-4856-a0b8-ed657c4cd757",
+        "agent": "policy",
+        "status": "SUCCESS",
+        "execution_time_ms": 3416.85,
+        "input": "Assess customer CUST000001 against relevant credit policy requirements.\n",
+        "response_summary": "1. The applicable policy defines the eligibility and underwriting standards for issuing unsecured credit cards to retail customers.\n\n2. The relevant eligibility requirements state that applicants must:\n   - Be between 21 and 65 years of age.\n   - Be ",
+        "error_message": null
+    },
+    {
+        "timestamp": "2026-11-29T16:30:50.291747",
+        "correlation_id": "6737ba75-92fd-4f17-8a7b-5420fb7ea34c",
+        "agent": "customer",
+        "status": "SUCCESS",
+        "execution_time_ms": 30.19,
+        "input": "CUST000001",
+        "response_summary": {
+            "success": true,
+            "message": "Customer profile retrieved successfully.",
+            "overall_risk": "Low Risk"
+        },
+        "error_message": null
     }
 ]
